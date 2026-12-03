@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tăng Thoại Hào — Data Engineer</title>
+  <meta name="description" content="Portfolio của Tăng Thoại Hào — Data Engineer / Backend Developer: kinh nghiệm, kỹ năng và dự án về data pipeline, streaming và cloud." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d4a017' stroke-width='8'/%3E%3Ccircle cx='32' cy='10' r='6' fill='%23b8322a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+Display:ital,wght@0,600;0,800;1,500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>try { if (localStorage.getItem("theme") === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}</script>
+</head>
+<body>
+  <!-- ============ MÀN MỞ ĐẦU: mở cuộn thư ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-glow"></div>
+    <div class="landscape intro-land" data-land="intro"></div>
+    <!-- mây trôi: lớp sau mờ, lớp trước rõ -->
+    <div class="intro-clouds back">
+      <img src="assets/landscape/mist.webp" alt="" class="ic" style="--y:12%;--w:260px;--d:38s;--o:-6s" />
+      <img src="assets/landscape/mist.webp" alt="" class="ic" style="--y:30%;--w:180px;--d:46s;--o:-30s" />
+      <img src="assets/landscape/mist.webp" alt="" class="ic" style="--y:62%;--w:320px;--d:52s;--o:-18s" />
+      <img src="assets/landscape/mist.webp" alt="" class="ic" style="--y:6%;--w:200px;--d:60s;--o:-44s" />
+      <img src="assets/landscape/mist.webp" alt="" class="ic rev" style="--y:44%;--w:220px;--d:48s;--o:-12s" />
+      <img src="assets/landscape/mist.webp" alt="" class="ic rev" style="--y:22%;--w:150px;--d:40s;--o:-28s" />
+    </div>
+    <div class="intro-clouds front">
+      <img src="assets/landscape/mist.webp" alt="" class="ic" style="--y:74%;--w:380px;--d:30s;--o:-8s" />
+      <img src="assets/landscape/mist.webp" alt="" class="ic rev" style="--y:80%;--w:440px;--d:34s;--o:-20s" />
+      <img src="assets/landscape/mist.webp" alt="" class="ic" style="--y:86%;--w:300px;--d:26s;--o:-15s" />
+    </div>
+    <div class="cranes-far" id="cranesFar"></div>
+    <div class="intro-stage">
+      <p class="intro-kicker">PORTFOLIO</p>
+      <div class="intro-scroll" id="introScroll">
+        <span class="i-rod left"></span>
+        <div class="i-paper"><div class="i-clip"><div class="i-sheet">
+          <div class="i-paper-inner">
+            <span class="i-vert">數據</span>
+            <p class="i-label">Hồ sơ năng lực</p>
+            <p class="i-name" data-bind="name"></p>
+            <p class="i-roles" id="introRoles"></p>
+            <span class="i-seal">工程</span>
+          </div>
+        </div></div></div>
+        <span class="i-rod right"></span>
+        <div class="i-ribbon"><span class="i-ribbon-seal">封</span></div>
+      </div>
+      <p class="intro-hint"><span>Nhấn để bỏ qua</span></p>
+    </div>
+  </div>
+  <div class="cranes" id="cranes" aria-hidden="true"></div>
+
+  <!-- Mẫu con hạc (dùng lại cho cả đàn) -->
+  <template id="craneTpl">
+    <div class="crane"><div class="crane-flip">
+      <svg viewBox="0 0 120 64">
+        <path d="M44 36 L12 42 M44 37 L14 47" stroke="#2a1d16" stroke-width="2" stroke-linecap="round" />
+        <path d="M44 31 L30 26 L33 33 L28 38 L44 36 Z" fill="#2a1d16" />
+        <path class="wing back" d="M64 30 C62 14 72 4 90 4 C82 12 78 22 72 30 Z" fill="#e9e1cf" stroke="#2a1d16" stroke-width="2" stroke-linejoin="round" />
+        <ellipse cx="58" cy="34" rx="18" ry="7.5" fill="#fffaf0" stroke="#2a1d16" stroke-width="2" />
+        <path d="M73 31 C84 28 92 22 104 22" fill="none" stroke="#2a1d16" stroke-width="6" stroke-linecap="round" />
+        <path d="M73 31 C84 28 92 22 104 22" fill="none" stroke="#fffaf0" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M86 26.5 C92 23.5 97 22 104 22" fill="none" stroke="#2a1d16" stroke-width="3.4" stroke-linecap="round" />
+        <circle cx="106" cy="22" r="4.4" fill="#fffaf0" stroke="#2a1d16" stroke-width="2" />
+        <circle cx="106.6" cy="19.4" r="2.4" fill="#b8322a" />
+        <path d="M110 22.5 L120 25" stroke="#b07d2a" stroke-width="2.4" stroke-linecap="round" />
+        <path class="wing front" d="M52 32 C48 12 60 -2 82 0 C70 8 66 20 64 32 Z" fill="#fffaf0" stroke="#2a1d16" stroke-width="2" stroke-linejoin="round" />
+        <path class="wing front" d="M66 6 C70 2 76 0 82 0 C74 6 70 14 67 22 C66 16 65 10 66 6 Z" fill="#2a1d16" />
+      </svg>
+    </div></div>
+  </template>
+
+  <!-- Thanh tiến độ cuộn trang -->
+  <div class="staff-progress" aria-hidden="true"><span class="staff-bar"></span></div>
+
+  <!-- Trời đêm: trăng + sao (chỉ hiện ở chế độ đêm) -->
+  <div class="night-sky" aria-hidden="true">
+    <div class="moon"></div>
+  </div>
+  <!-- Đèn lồng đỏ treo hai bên (chế độ đêm) -->
+  <div class="lanterns" aria-hidden="true">
+    <span class="lantern" style="--x:2.5%;--len:70px;--d:0s;--s:1"></span>
+    <span class="lantern" style="--x:8%;--len:130px;--d:-1.2s;--s:.8"></span>
+    <span class="lantern right" style="--x:2.5%;--len:100px;--d:-.6s;--s:1"></span>
+    <span class="lantern right" style="--x:8%;--len:40px;--d:-1.8s;--s:.75"></span>
+  </div>
+
+  <!-- Mây trôi nền -->
+  <div class="sky" aria-hidden="true">
+    <svg class="cloud c1" viewBox="0 0 200 80"><use href="#cloud" /></svg>
+    <svg class="cloud c2" viewBox="0 0 200 80"><use href="#cloud" /></svg>
+    <svg class="cloud c3" viewBox="0 0 200 80"><use href="#cloud" /></svg>
+  </div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="brand">
+      <span class="brand-ring" aria-hidden="true"></span>
+      <span data-bind="shortName"></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top">Trang chủ</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#skills">Kỹ năng</a>
+      <a href="#journey">Kinh nghiệm</a>
+      <a href="#projects">Dự án</a>
+      <a href="#treasures">Học vấn</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Chuyển sang ban đêm" title="Ngày / Đêm">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" /><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" /></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" /></svg>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="chapter-tag reveal">Portfolio · TP. Hồ Chí Minh</p>
+        <p class="greeting reveal" data-bind="greeting"></p>
+        <h1 class="hero-name reveal" data-bind="name"></h1>
+        <p class="hero-roles reveal" id="heroRoles"></p>
+        <p class="hero-intro reveal" data-bind="intro"></p>
+        <div class="hero-cta reveal">
+          <a href="#projects" class="btn btn-red">Xem dự án <span aria-hidden="true">→</span></a>
+          <a href="#" class="btn btn-ghost" data-href="cvUrl" target="_blank" rel="noopener">Tải CV</a>
+        </div>
+        <ul class="stats reveal" id="stats"></ul>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="portal">
+          <svg viewBox="0 0 400 400" class="portal-svg">
+            <circle cx="208" cy="210" r="171.5" fill="#2a1d16" opacity=".85" />
+            <defs>
+              <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#ffe9a8" />
+                <stop offset="1" stop-color="#f2b33d" />
+              </radialGradient>
+              <clipPath id="circle"><circle cx="200" cy="200" r="170" /></clipPath>
+              <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6d58b" />
+                <stop offset="1" stop-color="#f3e6cb" />
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#circle)">
+              <rect width="400" height="400" fill="url(#skyg)" />
+              <circle cx="250" cy="150" r="62" fill="url(#sun)" class="sun" />
+              <path d="M0 300 L60 210 L110 260 L170 170 L230 255 L280 200 L340 270 L400 220 L400 400 L0 400Z" fill="#8a9a7b" opacity=".55" />
+              <path d="M0 330 L50 280 L120 320 L190 250 L260 320 L330 270 L400 310 L400 400 L0 400Z" fill="#4f6b58" opacity=".8" />
+              <path d="M0 370 L80 330 L160 360 L240 325 L320 365 L400 340 L400 400 L0 400Z" fill="#2c3e35" />
+              <g class="drift-a"><use href="#cloud" x="-20" y="215" width="170" height="68" fill="#fff8ea" /></g>
+              <g class="drift-b"><use href="#cloud" x="230" y="275" width="150" height="60" fill="#fff8ea" /></g>
+            </g>
+            <circle cx="200" cy="200" r="170" fill="none" stroke="#2a1d16" stroke-width="3" />
+          </svg>
+          <!-- vòng chữ xoay -->
+          <svg viewBox="0 0 400 400" class="ring-svg">
+            <defs>
+              <path id="ringText" d="M200,200 m-188,0 a188,188 0 1,1 376,0 a188,188 0 1,1 -376,0" />
+            </defs>
+            <circle cx="200" cy="200" r="196" fill="none" stroke="#d4a017" stroke-width="4" />
+            <circle cx="200" cy="200" r="180" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 6" />
+            <text class="ring-text"><textPath href="#ringText" id="ringTextPath"></textPath></text>
+          </svg>
+          <div class="hanzi-vertical" data-bind="hanzi"></div>
+          <div class="seal-stamp"><span>工</span><span>程</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dãy núi dưới hero -->
+    <div class="landscape land-hero" data-land="hero" aria-hidden="true"></div>
+
+    <!-- Hàng ấn triện: mỗi vai trò là một con dấu son -->
+    <section class="seals" aria-label="Vai trò">
+      <svg class="seals-brush" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 24 C120 14 220 28 340 20 C470 12 560 30 690 22 C800 15 900 26 994 18" />
+      </svg>
+      <ol class="seal-row" id="sealRow"></ol>
+    </section>
+
+    <!-- ============ GIỚI THIỆU ============ -->
+    <section class="section" id="about">
+      <header class="section-head reveal">
+        <span class="hoi-number">01</span>
+        <div>
+          <p class="hoi-label">About</p>
+          <h2>Về tôi</h2>
+        </div>
+      </header>
+      <div class="about-grid">
+        <div class="about-paper reveal">
+          <p class="dropcap" data-bind="about.origin"></p>
+          <p class="motto">“<span data-bind="motto"></span>”</p>
+        </div>
+        <ul class="traits" id="traits"></ul>
+      </div>
+    </section>
+
+    <!-- Núi chìm dần vào trời đêm -->
+    <div class="landscape land-night" data-land="night" aria-hidden="true"></div>
+
+    <!-- ============ KỸ NĂNG ============ -->
+    <section class="section section-dark" id="skills">
+      <header class="section-head reveal">
+        <span class="hoi-number">02</span>
+        <div>
+          <p class="hoi-label">Skills</p>
+          <h2>Kỹ năng chuyên môn</h2>
+          <p class="section-sub">Các công nghệ đã sử dụng trong công việc và dự án.</p>
+        </div>
+      </header>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- ============ KINH NGHIỆM ============ -->
+    <section class="section" id="journey">
+      <header class="section-head reveal">
+        <span class="hoi-number">03</span>
+        <div>
+          <p class="hoi-label">Experience</p>
+          <h2>Kinh nghiệm làm việc</h2>
+        </div>
+      </header>
+      <div class="journey">
+        <div class="journey-line" aria-hidden="true">
+          <span class="journey-fill" id="journeyFill"></span>
+          <span class="journey-cloud" id="journeyCloud">
+            <svg viewBox="0 0 200 80"><use href="#cloud" fill="#fffaf0" stroke="#2a1d16" stroke-width="5" /></svg>
+          </span>
+        </div>
+        <ol class="stations" id="stations"></ol>
+      </div>
+    </section>
+
+    <!-- ============ DỰ ÁN ============ -->
+    <section class="section section-tint" id="projects">
+      <header class="section-head reveal">
+        <span class="hoi-number">04</span>
+        <div>
+          <p class="hoi-label">Projects</p>
+          <h2>Dự án tiêu biểu</h2>
+          <p class="section-sub">Kiến trúc, công nghệ và mã nguồn của từng dự án.</p>
+        </div>
+      </header>
+      <div class="scrolls" id="scrolls"></div>
+    </section>
+
+    <!-- ============ HỌC VẤN ============ -->
+    <section class="section" id="treasures">
+      <header class="section-head reveal">
+        <span class="hoi-number">05</span>
+        <div>
+          <p class="hoi-label">Education</p>
+          <h2>Học vấn &amp; ngoại ngữ</h2>
+        </div>
+      </header>
+      <div class="treasures" id="treasureGrid"></div>
+    </section>
+
+    <!-- ============ LIÊN HỆ ============ -->
+    <section class="section contact" id="contact">
+      <div class="contact-card reveal">
+        <span class="hoi-number light">06</span>
+        <p class="hoi-label light">Contact</p>
+        <h2>Kết nối với tôi</h2>
+        <p class="contact-sub" data-bind="lookingFor"></p>
+        <div class="email-row">
+          <a class="btn btn-gold" data-href="mailto" href="#">Gửi email</a>
+          <button class="email-copy" id="copyEmail" type="button">
+            <span data-bind="email"></span>
+            <span class="copy-hint" id="copyHint">Sao chép</span>
+          </button>
+        </div>
+        <ul class="contact-links" id="contactLinks"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="landscape land-footer" data-land="footer" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <p class="footer-name"><span data-bind="name"></span></p>
+      <p class="footer-motto" data-bind="motto"></p>
+      <p class="footer-copy">© <span id="year"></span> Tăng Thoại Hào</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" id="toTop" aria-label="Lên đầu trang">↑</a>
+
+  <!-- Mẫu đám mây dùng lại -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="cloud" viewBox="0 0 200 80">
+      <path d="M30 62 C10 62 6 42 24 38 C22 22 42 14 56 24 C62 8 90 4 100 20 C112 6 140 10 142 28 C160 20 182 30 176 46 C194 50 192 66 172 66 L40 66 C34 66 32 64 30 62 Z M120 46 c8 -10 22 -4 18 6 M70 44 c4 -12 22 -10 22 2" />
+    </symbol>
+  </svg>
+
+  <script src="data.js"></script>
+  <script src="landscape.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
